@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#C91A09" />
+  <title>Chris's Brick Vault • Set #0001</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon-512.svg" />
+  <style>
+    :root {
+      --lego-red: #C91A09;
+      --lego-red-dark: #9B1105;
+      --lego-yellow: #F5CD2F;
+      --lego-yellow-dark: #D9A90E;
+      --lego-blue: #0055BF;
+      --lego-blue-dark: #003D8C;
+      --lego-green: #237841;
+      --lego-green-light: #2E9653;
+      --bg-cream: #F7F5EE;
+      --card-white: #FFFFFF;
+      --text-dark: #1E242B;
+      --text-muted: #5B6673;
+      --border-soft: #E1E5EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#DCE1E8 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Studded Brick Header */
+    .top-bar {
+      background: linear-gradient(180deg, var(--lego-red) 0%, var(--lego-red-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #7E0D03;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brick-badge {
+      width: 38px;
+      height: 38px;
+      background: var(--lego-yellow);
+      border-radius: 8px;
+      border-bottom: 3px solid var(--lego-yellow-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--lego-yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Screen Container */
+    .screen {
+      display: none;
+      padding: 16px;
+      flex: 1;
+      padding-bottom: 84px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Interactive Thank-You Baseplate Screen */
+    .baseplate-card {
+      background: linear-gradient(180deg, var(--lego-green-light) 0%, var(--lego-green) 100%);
+      border-radius: 18px;
+      padding: 18px;
+      color: #fff;
+      border-bottom: 5px solid #16512B;
+      box-shadow: 0 8px 20px rgba(35, 120, 65, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .baseplate-studs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      opacity: 0.22;
+      margin-bottom: 12px;
+    }
+
+    .stud-dot {
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .set-pill {
+      display: inline-block;
+      background: var(--lego-yellow);
+      color: #1E242B;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .baseplate-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+    }
+
+    .baseplate-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      margin: 0 0 16px 0;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .brick-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .snap-brick {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .snap-brick:active {
+      transform: translateY(2px);
+    }
+
+    .snap-brick.locked {
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px dashed rgba(255, 255, 255, 0.65);
+      color: #fff;
+    }
+
+    .snap-brick.b1.snapped {
+      background: var(--lego-blue);
+      border-bottom: 4px solid var(--lego-blue-dark);
+      color: #fff;
+    }
+
+    .snap-brick.b2.snapped {
+      background: var(--lego-red);
+      border-bottom: 4px solid var(--lego-red-dark);
+      color: #fff;
+    }
+
+    .snap-brick.b3.snapped {
+      background: #F57D20;
+      border-bottom: 4px solid #C65B0A;
+      color: #fff;
+    }
+
+    .snap-brick.b4.snapped {
+      background: var(--lego-yellow);
+      border-bottom: 4px solid var(--lego-yellow-dark);
+      color: #1E242B;
+    }
+
+    .brick-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+    }
+
+    .brick-text {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .trophy-banner {
+      display: none;
+      margin-top: 16px;
+      background: #FFFDF5;
+      color: var(--text-dark);
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid var(--lego-yellow-dark);
+      text-align: center;
+    }
+
+    .trophy-banner.visible {
+      display: block;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--lego-blue);
+      color: #fff;
+      border: none;
+      border-bottom: 4px solid var(--lego-blue-dark);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Vault Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card-white);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      border-bottom: 3px solid #D5DCE4;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--lego-blue);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Tab Navigation inside Vault */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-bottom: 3px solid #D5DCE4;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--lego-yellow);
+      border-color: var(--lego-yellow-dark);
+      color: var(--text-dark);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .add-small-btn {
+      background: var(--lego-green);
+      color: #fff;
+      border: none;
+      border-bottom: 3px solid #16512B;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Set & Wishlist Cards */
+    .item-card {
+      background: var(--card-white);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-soft);
+      border-left: 6px solid var(--lego-blue);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .item-card.wishlist-card {
+      border-left-color: #F57D20;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 3px 0;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .status-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-displayed {
+      background: #E3F5EA;
+      color: #1B6B38;
+    }
+
+    .status-building {
+      background: #FFF3CD;
+      color: #8A6200;
+    }
+
+    .status-sealed {
+      background: #E6EFFB;
+      color: #0047A3;
+    }
+
+    .item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 12px;
+    }
+
+    .delete-link {
+      background: none;
+      border: none;
+      color: #B42318;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Minifig Checklist */
+    .minifig-row {
+      background: var(--card-white);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .minifig-row.owned {
+      background: #F2FBF5;
+      border-color: #A6DFBA;
+    }
+
+    .minifig-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #9AA5B1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .minifig-row.owned .check-box {
+      background: var(--lego-green);
+      border-color: var(--lego-green);
+      color: #fff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 18px;
+      padding: 18px;
+      border-top: 6px solid var(--lego-red);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.25);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 12px 0;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD2D9;
+      font-size: 14px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      background: #E4E7EB;
+      color: var(--text-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brick-badge">🧱</div>
+        <div>
+          <div class="brand-title">Chris's Brick Vault</div>
+          <div class="brand-sub">Custom Edition • Set #0001</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnReplayThankYou" title="Replay Thank-You Build">🏆</button>
+        <button class="icon-btn" id="btnOpenSettings" title="Backup & Restore">⚙️</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: INTERACTIVE THANK-YOU BUILD -->
+    <main class="screen active" id="screenThankYou">
+      <div class="baseplate-card">
+        <div class="baseplate-studs">
+          <div class="stud-dot"></div><div class="stud-dot"></div><div class="stud-dot"></div><div class="stud-dot"></div>
+          <div class="stud-dot"></div><div class="stud-dot"></div><div class="stud-dot"></div><div class="stud-dot"></div>
+        </div>
+        <div class="set-pill">Limited Edition • 4 Pieces • Built for Chris</div>
+        <h1 class="baseplate-title">Tap Each Brick to Snap It Together</h1>
+        <p class="baseplate-desc">A custom build put together piece by piece just for you. Tap each brick below to unlock your message:</p>
+
+        <div class="brick-stack" id="brickStack"></div>
+
+        <div class="trophy-banner" id="trophyBanner">
+          <div style="font-size: 32px; margin-bottom: 4px;">🏆🧱</div>
+          <div style="font-weight: 900; font-size: 16px; color: #9B1105;">Unlocked: Genuine Kindness Trophy</div>
+          <div style="font-size: 13px; color: #4A5568; margin-top: 4px;">Saved permanently to your Brick Vault shelf. Thank you again for being a great friend, Chris!</div>
+          <button class="primary-btn" id="btnEnterVault">Open My Brick Vault →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: MAIN BRICK VAULT -->
+    <main class="screen" id="screenVault">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statSets">0</div>
+          <div class="stat-lbl">Sets Owned</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statPieces">0</div>
+          <div class="stat-lbl">Total Bricks</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statWishlist">0</div>
+          <div class="stat-lbl">On Hunt List</div>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="sets">🧱 My Sets</button>
+        <button class="tab-btn" data-tab="wishlist">🎯 Wishlist</button>
+        <button class="tab-btn" data-tab="minifigs">🧍 Minifigs</button>
+      </div>
+
+      <!-- TAB: MY SETS -->
+      <section id="tabSets">
+        <div class="section-header">
+          <h2 class="section-title">Collection & Build Shelf</h2>
+          <button class="add-small-btn" id="btnAddSet">+ Add Set</button>
+        </div>
+        <div id="setsList"></div>
+      </section>
+
+      <!-- TAB: WISHLIST -->
+      <section id="tabWishlist" style="display:none;">
+        <div class="section-header">
+          <h2 class="section-title">Sets on My Radar</h2>
+          <button class="add-small-btn" id="btnAddWish">+ Add Wish</button>
+        </div>
+        <div id="wishlistList"></div>
+      </section>
+
+      <!-- TAB: MINIFIGS -->
+      <section id="tabMinifigs" style="display:none;">
+        <div class="section-header">
+          <h2 class="section-title">Minifigure Tracker</h2>
+          <button class="add-small-btn" id="btnAddMinifig">+ Add Figure</button>
+        </div>
+        <div id="minifigsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD SET -->
+  <div class="modal-backdrop" id="modalSet">
+    <div class="modal-card">
+      <h3 class="modal-title">Add LEGO Set to Collection</h3>
+      <div class="form-group">
+        <label>Set Name</label>
+        <input type="text" id="inSetName" placeholder="e.g., Millennium Falcon or Porsche 911" />
+      </div>
+      <div class="form-group">
+        <label>Set Number (Optional)</label>
+        <input type="text" id="inSetNum" placeholder="e.g., 10295" />
+      </div>
+      <div class="form-group">
+        <label>Theme</label>
+        <select id="inSetTheme">
+          <option value="Icons / Creator">Icons / Creator</option>
+          <option value="Star Wars / Sci-Fi">Star Wars / Sci-Fi</option>
+          <option value="Technic / Vehicles">Technic / Vehicles</option>
+          <option value="Architecture / Modular">Architecture / Modular</option>
+          <option value="Ideas / Classic">Ideas / Classic</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Piece Count</label>
+        <input type="number" id="inSetPieces" placeholder="e.g., 1458" />
+      </div>
+      <div class="form-group">
+        <label>Build Status</label>
+        <select id="inSetStatus">
+          <option value="Displayed">Displayed</option>
+          <option value="On Build Table">On Build Table</option>
+          <option value="Sealed in Box">Sealed in Box</option>
+        </select>
+      </div>
+      <div class="modal-btns">
+        <button class="secondary-btn" id="btnCancelSet">Cancel</button>
+        <button class="primary-btn" style="margin-top:0; flex:1;" id="btnSaveSet">Save Set</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD WISHLIST -->
+  <div class="modal-backdrop" id="modalWish">
+    <div class="modal-card">
+      <h3 class="modal-title">Add Set to Hunt List</h3>
+      <div class="form-group">
+        <label>Set Name</label>
+        <input type="text" id="inWishName" placeholder="e.g., Concorde or Rivendell" />
+      </div>
+      <div class="form-group">
+        <label>Set Number & Target Price</label>
+        <input type="text" id="inWishNotes" placeholder="e.g., #10318 • Target $199" />
+      </div>
+      <div class="modal-btns">
+        <button class="secondary-btn" id="btnCancelWish">Cancel</button>
+        <button class="primary-btn" style="margin-top:0; flex:1;" id="btnSaveWish">Add to Hunt List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD MINIFIG -->
+  <div class="modal-backdrop" id="modalMinifig">
+    <div class="modal-card">
+      <h3 class="modal-title">Add Minifigure</h3>
+      <div class="form-group">
+        <label>Character / Series Name</label>
+        <input type="text" id="inFigName" placeholder="e.g., Classic Space Astronaut (Series 26)" />
+      </div>
+      <div class="modal-btns">
+        <button class="secondary-btn" id="btnCancelFig">Cancel</button>
+        <button class="primary-btn" style="margin-top:0; flex:1;" id="btnSaveFig">Save Figure</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS / BACKUP -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-card">
+      <h3 class="modal-title">Vault Backup & Transfer</h3>
+      <p style="font-size:13px; color:#5B6673; line-height:1.45; margin-top:0;">Everything you log stays saved privately on your device. Download a backup file anytime to move your collection to a new phone.</p>
+      <button class="primary-btn" id="btnExportBackup">⬇️ Download Backup (.json)</button>
+      <button class="secondary-btn" style="width:100%; margin-top:8px;" id="btnImportTrigger">⬆️ Restore From Backup File</button>
+      <input type="file" id="inImportFile" accept=".json" style="display:none;" />
+      <div class="modal-btns">
+        <button class="secondary-btn" id="btnCloseSettings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'chris_brick_vault_v1';
+
+    const BRICK_STEPS = [
+      {
+        id: 'b1',
+        lockedTitle: 'Tap to Snap Brick #1 (Foundation)',
+        unlockedTitle: 'Brick #1 • The Foundation',
+        text: 'Some people make a bigger difference than they probably realize—simply by showing up with genuine kindness.'
+      },
+      {
+        id: 'b2',
+        lockedTitle: 'Tap to Snap Brick #2 (Middle Layer)',
+        unlockedTitle: 'Brick #2 • Built Piece by Piece',
+        text: 'I wanted to put together something custom just for you, built piece by piece, to say how much I truly appreciate your friendship and generosity.'
+      },
+      {
+        id: 'b3',
+        lockedTitle: 'Tap to Snap Brick #3 (Top Layer)',
+        unlockedTitle: 'Brick #3 • For Your Next Build',
+        text: 'Whether you are tackling a massive build or hunting down one last piece, I hope this pocket Brick Vault comes in handy on your next project.'
+      },
+      {
+        id: 'b4',
+        lockedTitle: 'Tap to Snap Gold Trophy Tile #4',
+        unlockedTitle: 'Brick #4 • Genuine Kindness Trophy',
+        text: 'Thank you for being such a kind, solid friend, Chris. Whenever you are ready, tap below to open your Brick Vault!'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      snappedCount: 0,
+      hasCompletedIntro: false,
+      sets: [
+        {
+          id: 'set-0001',
+          name: 'Genuine Kindness Friendship Trophy',
+          num: '0001',
+          theme: 'Custom Special Edition',
+          pieces: 4,
+          status: 'Displayed',
+          locked: true
+        },
+        {
+          id: 'set-sample-1',
+          name: 'Starter Display Brick (Tap to Edit or Add Yours)',
+          num: '10300',
+          theme: 'Icons / Creator',
+          pieces: 1872,
+          status: 'On Build Table',
+          locked: false
+        }
+      ],
+      wishlist: [
+        {
+          id: 'wish-1',
+          name: 'Next Dream Build (Tap + Add Wish Above)',
+          notes: 'Add set numbers & target prices while shopping'
+        }
+      ],
+      minifigs: [
+        { id: 'fig-1', name: 'Chris — Master Builder Edition (Custom)', owned: true },
+        { id: 'fig-2', name: 'Classic Gold Trophy Minifigure', owned: true },
+        { id: 'fig-3', name: 'Next Mystery Minifig Hunt', owned: false }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function renderBricks() {
+      const container = document.getElementById('brickStack');
+      container.innerHTML = '';
+      BRICK_STEPS.forEach((step, idx) => {
+        const isSnapped = idx < state.snappedCount;
+        const isNext = idx === state.snappedCount;
+        const btn = document.createElement('button');
+        btn.className = 'snap-brick ' + step.id + (isSnapped ? ' snapped' : ' locked');
+        btn.innerHTML =
+          '<div class="brick-label">' + (isSnapped ? '✓ ' + step.unlockedTitle : (isNext ? '👉 ' + step.lockedTitle : '🔒 ' + step.lockedTitle)) + '</div>' +
+          '<div class="brick-text">' + (isSnapped ? step.text : (isNext ? 'Tap here to snap this brick onto the baseplate...' : 'Snap the brick above first')) + '</div>';
+        btn.onclick = function () {
+          if (idx <= state.snappedCount && state.snappedCount < BRICK_STEPS.length) {
+            if (idx === state.snappedCount) {
+              state.snappedCount += 1;
+              if (state.snappedCount === BRICK_STEPS.length) {
+                state.hasCompletedIntro = true;
+              }
+              saveState();
+              renderBricks();
+            }
+          }
+        };
+        container.appendChild(btn);
+      });
+
+      const banner = document.getElementById('trophyBanner');
+      if (state.snappedCount >= BRICK_STEPS.length) {
+        banner.classList.add('visible');
+      } else {
+        banner.classList.remove('visible');
+      }
+    }
+
+    function renderVault() {
+      document.getElementById('statSets').textContent = state.sets.length;
+      const totalPieces = state.sets.reduce((acc, s) => acc + (parseInt(s.pieces, 10) || 0), 0);
+      document.getElementById('statPieces').textContent = totalPieces.toLocaleString();
+      document.getElementById('statWishlist').textContent = state.wishlist.length;
+
+      const setsList = document.getElementById('setsList');
+      setsList.innerHTML = '';
+      state.sets.forEach((s) => {
+        const statusClass = s.status === 'Displayed' ? 'status-displayed' : (s.status === 'On Build Table' ? 'status-building' : 'status-sealed');
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML =
+          '<div class="item-top">' +
+            '<div>' +
+              '<div class="item-name">' + escapeHtml(s.name) + '</div>' +
+              '<div class="item-meta">' + (s.num ? '#' + escapeHtml(s.num) + ' • ' : '') + escapeHtml(s.theme) + ' • ' + (parseInt(s.pieces, 10) || 0).toLocaleString() + ' pcs</div>' +
+            '</div>' +
+            '<button class="status-chip ' + statusClass + '" data-id="' + s.id + '">' + escapeHtml(s.status) + '</button>' +
+          '</div>' +
+          '<div class="item-actions">' +
+            '<span style="color:#5B6673;">Tap badge to cycle build status</span>' +
+            (s.locked ? '<span style="font-weight:800; color:#9B1105;">🏆 Special Trophy</span>' : '<button class="delete-link" data-del-set="' + s.id + '">Remove</button>') +
+          '</div>';
+        setsList.appendChild(card);
+      });
+
+      setsList.querySelectorAll('.status-chip').forEach((chip) => {
+        chip.onclick = function () {
+          const id = this.getAttribute('data-id');
+          const order = ['Displayed', 'On Build Table', 'Sealed in Box'];
+          const item = state.sets.find((x) => x.id === id);
+          if (item) {
+            const nextIdx = (order.indexOf(item.status) + 1) % order.length;
+            item.status = order[nextIdx];
+            saveState();
+            renderVault();
+          }
+        };
+      });
+
+      setsList.querySelectorAll('[data-del-set]').forEach((btn) => {
+        btn.onclick = function () {
+          const id = this.getAttribute('data-del-set');
+          state.sets = state.sets.filter((x) => x.id !== id);
+          saveState();
+          renderVault();
+        };
+      });
+
+      const wishList = document.getElementById('wishlistList');
+      wishList.innerHTML = '';
+      state.wishlist.forEach((w) => {
+        const card = document.createElement('div');
+        card.className = 'item-card wishlist-card';
+        card.innerHTML =
+          '<div class="item-top">' +
+            '<div>' +
+              '<div class="item-name">' + escapeHtml(w.name) + '</div>' +
+              '<div class="item-meta">' + escapeHtml(w.notes || 'Target set') + '</div>' +
+            '</div>' +
+            '<button class="status-chip status-building" data-got-wish="' + w.id + '">✓ Got It!</button>' +
+          '</div>' +
+          '<div class="item-actions">' +
+            '<span style="color:#5B6673;">Tap "Got It!" to move to My Sets</span>' +
+            '<button class="delete-link" data-del-wish="' + w.id + '">Remove</button>' +
+          '</div>';
+        wishList.appendChild(card);
+      });
+
+      wishList.querySelectorAll('[data-got-wish]').forEach((btn) => {
+        btn.onclick = function () {
+          const id = this.getAttribute('data-got-wish');
+          const item = state.wishlist.find((x) => x.id === id);
+          if (item) {
+            state.sets.unshift({
+              id: 'set-' + Date.now(),
+              name: item.name,
+              num: '',
+              theme: 'Icons / Creator',
+              pieces: 500,
+              status: 'Sealed in Box',
+              locked: false
+            });
+            state.wishlist = state.wishlist.filter((x) => x.id !== id);
+            saveState();
+            renderVault();
+          }
+        };
+      });
+
+      wishList.querySelectorAll('[data-del-wish]').forEach((btn) => {
+        btn.onclick = function () {
+          const id = this.getAttribute('data-del-wish');
+          state.wishlist = state.wishlist.filter((x) => x.id !== id);
+          saveState();
+          renderVault();
+        };
+      });
+
+      const figList = document.getElementById('minifigsList');
+      figList.innerHTML = '';
+      state.minifigs.forEach((f) => {
+        const row = document.createElement('div');
+        row.className = 'minifig-row' + (f.owned ? ' owned' : '');
+        row.innerHTML =
+          '<div class="minifig-left">' +
+            '<div class="check-box">' + (f.owned ? '✓' : '') + '</div>' +
+            '<div style="font-weight:700; font-size:14px;">' + escapeHtml(f.name) + '</div>' +
+          '</div>' +
+          '<button class="delete-link" data-del-fig="' + f.id + '">✕</button>';
+        row.onclick = function (e) {
+          if (e.target && e.target.hasAttribute('data-del-fig')) return;
+          f.owned = !f.owned;
+          saveState();
+          renderVault();
+        };
+        figList.appendChild(row);
+      });
+
+      figList.querySelectorAll('[data-del-fig]').forEach((btn) => {
+        btn.onclick = function (e) {
+          e.stopPropagation();
+          const id = this.getAttribute('data-del-fig');
+          state.minifigs = state.minifigs.filter((x) => x.id !== id);
+          saveState();
+          renderVault();
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    document.getElementById('btnEnterVault').onclick = function () {
+      showScreen('screenVault');
+      renderVault();
+    };
+
+    document.getElementById('btnReplayThankYou').onclick = function () {
+      state.snappedCount = 0;
+      saveState();
+      renderBricks();
+      showScreen('screenThankYou');
+    };
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = function () {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        this.classList.add('active');
+        const target = this.getAttribute('data-tab');
+        document.getElementById('tabSets').style.display = target === 'sets' ? 'block' : 'none';
+        document.getElementById('tabWishlist').style.display = target === 'wishlist' ? 'block' : 'none';
+        document.getElementById('tabMinifigs').style.display = target === 'minifigs' ? 'block' : 'none';
+      };
+    });
+
+    /* Add Set Modal */
+    document.getElementById('btnAddSet').onclick = () => document.getElementById('modalSet').classList.add('open');
+    document.getElementById('btnCancelSet').onclick = () => document.getElementById('modalSet').classList.remove('open');
+    document.getElementById('btnSaveSet').onclick = function () {
+      const name = document.getElementById('inSetName').value.trim();
+      if (!name) return;
+      state.sets.unshift({
+        id: 'set-' + Date.now(),
+        name: name,
+        num: document.getElementById('inSetNum').value.trim(),
+        theme: document.getElementById('inSetTheme').value,
+        pieces: parseInt(document.getElementById('inSetPieces').value, 10) || 0,
+        status: document.getElementById('inSetStatus').value,
+        locked: false
+      });
+      document.getElementById('inSetName').value = '';
+      document.getElementById('inSetNum').value = '';
+      document.getElementById('inSetPieces').value = '';
+      document.getElementById('modalSet').classList.remove('open');
+      saveState();
+      renderVault();
+    };
+
+    /* Add Wishlist Modal */
+    document.getElementById('btnAddWish').onclick = () => document.getElementById('modalWish').classList.add('open');
+    document.getElementById('btnCancelWish').onclick = () => document.getElementById('modalWish').classList.remove('open');
+    document.getElementById('btnSaveWish').onclick = function () {
+      const name = document.getElementById('inWishName').value.trim();
+      if (!name) return;
+      state.wishlist.unshift({
+        id: 'wish-' + Date.now(),
+        name: name,
+        notes: document.getElementById('inWishNotes').value.trim()
+      });
+      document.getElementById('inWishName').value = '';
+      document.getElementById('inWishNotes').value = '';
+      document.getElementById('modalWish').classList.remove('open');
+      saveState();
+      renderVault();
+    };
+
+    /* Add Minifig Modal */
+    document.getElementById('btnAddMinifig').onclick = () => document.getElementById('modalMinifig').classList.add('open');
+    document.getElementById('btnCancelFig').onclick = () => document.getElementById('modalMinifig').classList.remove('open');
+    document.getElementById('btnSaveFig').onclick = function () {
+      const name = document.getElementById('inFigName').value.trim();
+      if (!name) return;
+      state.minifigs.unshift({
+        id: 'fig-' + Date.now(),
+        name: name,
+        owned: false
+      });
+      document.getElementById('inFigName').value = '';
+      document.getElementById('modalMinifig').classList.remove('open');
+      saveState();
+      renderVault();
+    };
+
+    /* Settings & Backup */
+    document.getElementById('btnOpenSettings').onclick = () => document.getElementById('modalSettings').classList.add('open');
+    document.getElementById('btnCloseSettings').onclick = () => document.getElementById('modalSettings').classList.remove('open');
+
+    document.getElementById('btnExportBackup').onclick = function () {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chris-brick-vault-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('btnImportTrigger').onclick = () => document.getElementById('inImportFile').click();
+    document.getElementById('inImportFile').onchange = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.sets)) {
+            state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            saveState();
+            renderBricks();
+            renderVault();
+            document.getElementById('modalSettings').classList.remove('open');
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    };
+
+    /* Initial Boot */
+    renderBricks();
+    renderVault();
+    if (state.hasCompletedIntro) {
+      showScreen('screenVault');
+    } else {
+      showScreen('screenThankYou');
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

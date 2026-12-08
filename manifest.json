@@ -1,0 +1,17 @@
+{
+  "name": "Chris's Brick Vault",
+  "short_name": "Brick Vault",
+  "description": "A custom brick-by-brick thank-you build and personal LEGO collection tracker for Chris.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F5EE",
+  "theme_color": "#C91A09",
+  "icons": [
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
