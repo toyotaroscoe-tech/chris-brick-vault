@@ -1,10 +1,12 @@
-const CACHE_NAME = 'chris-brick-vault-v1';
+const CACHE_NAME = 'brick-vault-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-512.svg'
+  './icon-512.svg',
+  './vault-pro.js'
 ];
+
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
